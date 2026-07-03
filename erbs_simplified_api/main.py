@@ -122,13 +122,13 @@ class Client(object):
         # __status_code:int = int(__resJson['code']) if __res.status_code == 200 else __res.status_code
 
         match __res.status_code:
-            #case 200: logging.info("Success")
+            case 200: logging.info("Success")
             case 400: logging.error("Invalid request parameters")
             case 403: logging.error("Forbidden or rate-limited")
             case 404: logging.error("Resource not found")
             case 429: logging.error("Too many requests")
             case 500: logging.error("Internal server error")
-            #case _:   logging.error("Unknown error")
+            case _:   logging.warning("Unknown error")
         
         if __resJson['message'] == "Missing Authentication Token":
             __version = 'v2' if version == 'v1' else 'v1'
